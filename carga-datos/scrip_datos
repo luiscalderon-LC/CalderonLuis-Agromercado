@@ -1,0 +1,106 @@
+
+USE AgroConecta;
+GO
+
+-- ============================================
+-- 1. INSERTAR CATEGORIAS
+-- ============================================
+INSERT INTO categoria
+(id_categoria, nombre_categoria)
+VALUES
+(1, 'Frutas'),
+(2, 'Verduras'),
+(3, 'Tuberculos'),
+(4, 'Legumbres'),
+(5, 'Cereales');
+
+-- ============================================
+-- 2. INSERTAR CLIENTES
+-- ============================================
+INSERT INTO cliente
+(id_cliente, nombres, apellidos, dni, correo, celular)
+VALUES
+(1, 'Luis', 'Calderon', '12345678', 'luis@gmail.com', '987654321'),
+(2, 'Carlos', 'Ramirez', '23456781', 'carlos@gmail.com', '986543210'),
+(3, 'Maria', 'Fernandez', '34567812', 'maria@gmail.com', '985432109'),
+(4, 'Pedro', 'Garcia', '45678123', 'pedro@gmail.com', '984321098'),
+(5, 'Ana', 'Torres', '56781234', 'ana@gmail.com', '983210987');
+
+-- ============================================
+-- 3. INSERTAR PROVEEDORES
+-- ============================================
+INSERT INTO proveedor
+(id_proveedor, nombre_fundo, nombre_agricultor, ruc, telefono, region)
+VALUES
+(1, 'Fundo Santa Rosa', 'Juan Perez', '20123456781', '987111111', 'Lima'),
+(2, 'Fundo San Pedro', 'Carlos Mendoza', '20123456782', '987222222', 'Ica'),
+(3, 'Fundo El Paraiso', 'Jose Ramirez', '20123456783', '987333333', 'Cañete'),
+(4, 'Fundo Los Olivos', 'Miguel Torres', '20123456784', '987444444', 'Arequipa'),
+(5, 'Fundo La Esperanza', 'Pedro Flores', '20123456785', '987555555', 'Lima');
+
+-- ============================================
+-- 4. INSERTAR PRODUCTOS
+-- ============================================
+INSERT INTO producto
+(id_producto, nombre, descripcion, categoria,
+ unidad_medida, categoria_id_categoria)
+VALUES
+(1, 'Mango', 'Mango fresco de primera calidad', 'Frutas', 'Kilogramo', 1),
+(2, 'Tomate', 'Tomate fresco seleccionado', 'Verduras', 'Kilogramo', 2),
+(3, 'Papa', 'Papa blanca de buena calidad', 'Tuberculos', 'Kilogramo', 3),
+(4, 'Lentejas', 'Lentejas seleccionadas', 'Legumbres', 'Kilogramo', 4),
+(5, 'Maiz', 'Maiz amarillo seleccionado', 'Cereales', 'Kilogramo', 5);
+
+-- ============================================
+-- 5. INSERTAR PROVEEDOR_PRODUCTO
+-- ============================================
+INSERT INTO proveedor_producto
+(id_proveedor, id_producto, precio,
+ proveedor_id_proveedor, producto_id_producto)
+VALUES
+(1, 1, 3.50, 1, 1),
+(2, 2, 4.00, 2, 2),
+(3, 3, 2.80, 3, 3),
+(4, 4, 5.50, 4, 4),
+(5, 5, 3.20, 5, 5);
+
+-- ============================================
+-- 6. INSERTAR DIRECCIONES
+-- ============================================
+INSERT INTO direccion
+(id_direccion, id_cliente, calle, numero,
+ distrito, referencia, cliente_id_cliente)
+VALUES
+(1, 1, 'Av. Mariscal Benavides', '150', 'San Vicente', 'Cerca de la plaza', 1),
+(2, 2, 'Jiron Lima', '250', 'Imperial', 'Frente al parque', 2),
+(3, 3, 'Av. Los Libertadores', '350', 'Mala', 'Al costado del mercado', 3),
+(4, 4, 'Calle Comercio', '450', 'Chilca', 'Cerca del colegio', 4),
+(5, 5, 'Av. Principal', '550', 'Nuevo Imperial', 'Frente a la municipalidad', 5);
+
+-- ============================================
+-- 7. INSERTAR PEDIDOS
+-- ============================================
+INSERT INTO pedido
+(id_pedido, id_cliente, fecha_pedido, estado,
+ cliente_id_cliente)
+VALUES
+(1, 1, '2026-12-01 09:00:00', 'Pendiente', 1),
+(2, 2, '2026-12-02 10:30:00', 'Entregado', 2),
+(3, 3, '2026-12-03 11:00:00', 'En proceso', 3),
+(4, 4, '2026-12-04 14:00:00', 'Pendiente', 4),
+(5, 5, '2026-12-05 15:30:00', 'Entregado', 5);
+
+-- ============================================
+-- 8. INSERTAR DETALLE_PEDIDO
+-- ============================================
+INSERT INTO detalle_pedido
+(id_detalle, id_pedido, id_producto, cantidad,
+ precio_unitario, proveedor_producto_id_proveedor,
+ pedido_id_pedido)
+VALUES
+(1, 1, 1, 10, 3.50, 1, 1),
+(2, 2, 2, 15, 4.00, 2, 2),
+(3, 3, 3, 20, 2.80, 3, 3),
+(4, 4, 4, 8, 5.50, 4, 4),
+(5, 5, 5, 12, 3.20, 5, 5);
+GO
