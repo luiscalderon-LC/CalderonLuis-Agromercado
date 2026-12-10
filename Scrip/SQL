@@ -1,0 +1,125 @@
+CREATE DATABASE AgroConecta;
+GO
+
+USE Agroconecta;
+GO
+
+-- Table: categoria
+CREATE TABLE categoria (
+    id_categoria int  NOT NULL,
+    nombre_categoria Varchar(50)  NULL,
+    CONSTRAINT categoria_pk PRIMARY KEY  (id_categoria)
+);
+
+-- Table: cliente
+CREATE TABLE cliente (
+    id_cliente int  NOT NULL,
+    nombres Varchar(100)  NULL,
+    apellidos Varchar(100)  NULL,
+    dni Varchar(8)  NULL,
+    correo Varchar(100)  NULL,
+    celular Varchar(15)  NULL,
+    CONSTRAINT cliente_pk PRIMARY KEY  (id_cliente)
+);
+
+-- Table: detalle_pedido
+CREATE TABLE detalle_pedido (
+    id_detalle int  NOT NULL,
+    id_pedido int  NULL,
+    id_producto int  NULL,
+    cantidad Decimal(10, 2)  NULL,
+    precio_unitario Decimal(10, 2)  NULL,
+    proveedor_producto_id_proveedor int  NOT NULL,
+    pedido_id_pedido int  NOT NULL,
+    CONSTRAINT detalle_pedido_pk PRIMARY KEY  (id_detalle)
+);
+
+-- Table: direccion
+CREATE TABLE direccion (
+    id_direccion int  NOT NULL,
+    id_cliente int  NULL,
+    calle Varchar(100)  NULL,
+    numero Varchar(10)  NULL,
+    distrito Varchar(50)  NULL,
+    referencia Varchar(255)  NULL,
+    cliente_id_cliente int  NOT NULL,
+    CONSTRAINT direccion_pk PRIMARY KEY  (id_direccion)
+);
+
+-- Table: pedido
+CREATE TABLE pedido (
+    id_pedido int  NOT NULL,
+    id_cliente int  NULL,
+    fecha_pedido DateTime  NULL,
+    estado Varchar(30)  NULL,
+    cliente_id_cliente int  NOT NULL,
+    CONSTRAINT pedido_pk PRIMARY KEY  (id_pedido)
+);
+
+-- Table: producto
+CREATE TABLE producto (
+    id_producto int  NOT NULL,
+    nombre Varchar(100)  NULL,
+    descripcion Varchar(255)  NOT NULL,
+    categoria Varchar(50)  NOT NULL,
+    unidad_medida Varchar(20)  NOT NULL,
+    categoria_id_categoria int  NOT NULL,
+    CONSTRAINT producto_pk PRIMARY KEY  (id_producto)
+);
+
+-- Table: proveedor
+CREATE TABLE proveedor (
+    id_proveedor int  NOT NULL,
+    nombre_fundo Varchar(100)  NULL,
+    nombre_agricultor Varchar(100)  NULL,
+    ruc Varchar(11)  NULL,
+    telefono Varchar(15)  NULL,
+    region Varchar(50)  NULL,
+    CONSTRAINT proveedor_pk PRIMARY KEY  (id_proveedor)
+);
+
+-- Table: proveedor_producto
+CREATE TABLE proveedor_producto (
+    id_proveedor int  NOT NULL,
+    id_producto int  NULL,
+    precio Decimal(10, 2)  NULL,
+    proveedor_id_proveedor int  NULL,
+    producto_id_producto int  NULL,
+    CONSTRAINT proveedor_producto_pk PRIMARY KEY  (id_proveedor)
+);
+
+-- foreign keys
+-- Reference: detalle_pedido_pedido (table: detalle_pedido)
+ALTER TABLE detalle_pedido ADD CONSTRAINT detalle_pedido_pedido
+    FOREIGN KEY (pedido_id_pedido)
+    REFERENCES pedido (id_pedido);
+
+-- Reference: detalle_pedido_proveedor_producto (table: detalle_pedido)
+ALTER TABLE detalle_pedido ADD CONSTRAINT detalle_pedido_proveedor_producto
+    FOREIGN KEY (proveedor_producto_id_proveedor)
+    REFERENCES proveedor_producto (id_proveedor);
+
+-- Reference: direccion_cliente (table: direccion)
+ALTER TABLE direccion ADD CONSTRAINT direccion_cliente
+    FOREIGN KEY (cliente_id_cliente)
+    REFERENCES cliente (id_cliente);
+
+-- Reference: pedido_cliente (table: pedido)
+ALTER TABLE pedido ADD CONSTRAINT pedido_cliente
+    FOREIGN KEY (cliente_id_cliente)
+    REFERENCES cliente (id_cliente);
+
+-- Reference: producto_categoria (table: producto)
+ALTER TABLE producto ADD CONSTRAINT producto_categoria
+    FOREIGN KEY (categoria_id_categoria)
+    REFERENCES categoria (id_categoria);
+
+-- Reference: proveedor_producto_producto (table: proveedor_producto)
+ALTER TABLE proveedor_producto ADD CONSTRAINT proveedor_producto_producto
+    FOREIGN KEY (producto_id_producto)
+    REFERENCES producto (id_producto);
+
+-- Reference: proveedor_producto_proveedor (table: proveedor_producto)
+ALTER TABLE proveedor_producto ADD CONSTRAINT proveedor_producto_proveedor
+    FOREIGN KEY (proveedor_id_proveedor)
+    REFERENCES proveedor (id_proveedor);
